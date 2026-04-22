@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surgery Appointment</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #0d47a1;
+      --secondary: #fbc02d;
+      --dark: #263238;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --gray: #e0e0e0;
+      --text: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--light);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .appointment-section {
+      padding: 60px 0;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--dark);
+    }
+
+    .section-title p {
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .appointment-form {
+      background-color: var(--white);
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -15px;
+    }
+
+    .form-group {
+      width: 50%;
+      padding: 0 15px;
+      margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+      width: 100%;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--gray);
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 200px;
+      margin: 30px auto 0;
+      padding: 12px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    @media (max-width: 768px) {
+      .form-group {
+        width: 100%;
+      }
+    }
+
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: var(--primary);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .home-button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Custom Alert */
+    .custom-alert {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .custom-alert-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .custom-alert-box h3 {
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .custom-alert-box button {
+      padding: 10px 20px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .custom-alert-box button:hover {
+      background-color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <section class="appointment-section" id="appointment">
+    <a href="eye.html" class="home-button">Home</a>
+
+    <div class="container">
+      <div class="section-title">
+        <h2>Schedule Your Eye Surgery</h2>
+        <p>Fill out the form below and our team will contact you within 24 hours</p>
+      </div>
+
+      <form class="appointment-form" onsubmit="showConfirmation(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name*</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email*</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number*</label>
+            <input type="number" id="phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="surgery-type">Type of Surgery</label>
+            <select id="surgery-type" class="form-control" required>
+              <option value="">Select Surgery Type</option>
+              <option value="cataract">Cataract Surgery</option>
+              <option value="lasik">LASIK/Refractive Surgery</option>
+              <option value="glaucoma">Glaucoma Surgery</option>
+              <option value="retinal">Retinal Surgery</option>
+              <option value="cornea">Corneal Transplant</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="preferred-date">Preferred Surgery Date</label>
+            <input type="date" id="preferred-date" class="form-control">
+          </div>
+          <div class="form-group full-width">
+            <label for="medical-history">Medical History/Notes*</label>
+            <textarea id="medical-history" class="form-control"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Custom Alert Popup -->
+  <div class="custom-alert" id="customAlert">
+    <div class="custom-alert-box">
+      <h3>Your surgery appointment is successfully booked!<br> Our team will contact you soon.</h3>
+      <button onclick="closeAlert()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function showConfirmation(event) {
+      event.preventDefault();
+      document.getElementById("customAlert").style.display = "flex";
+      event.target.reset();
+    }
+
+    function closeAlert() {
+      document.getElementById("customAlert").style.display = "none";
+    }
+  </script>
+</body>
+</html>

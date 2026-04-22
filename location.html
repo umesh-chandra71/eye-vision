@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Locations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .home-button:hover {
+      background: #2980b9;
+    }
+
+    .location-section {
+      max-width: 1200px;
+      margin: 80px auto 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    p.section-subtitle {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #666;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .location-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .location-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .location-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .location-info {
+      padding: 15px;
+    }
+
+    .location-info h3 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .location-info p {
+      color: #555;
+      font-size: 0.95em;
+      text-align: justify;
+    }
+
+    @media (max-width: 768px) {
+      .location-info p {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="eye.html" class="home-button">Home</a>
+
+  <section class="location-section">
+    <h2>Our Branches</h2>
+    <p class="section-subtitle">Find the nearest VisionProve Eye Hospital location near you</p>
+
+    <div class="location-grid">
+      <!-- Location 1 -->
+      <div class="location-card">
+        <img src="img/location1.webp" alt="Hyderabad Branch" class="location-img" />
+        <div class="location-info">
+          <h3>Hyderabad Branch</h3>
+          <p>
+            Located in the heart of Hyderabad, this branch offers comprehensive eye care, advanced diagnostics, and expert surgeons for all major eye procedures.
+          </p>
+        </div>
+      </div>
+
+      <!-- Location 2 -->
+      <div class="location-card">
+        <img src="img/location2.avif" alt="Secunderabad Branch" class="location-img" />
+        <div class="location-info">
+          <h3>Secunderabad Branch</h3>
+          <p>
+            Our Secunderabad center is well-equipped with modern technology and provides patient-centered treatment in a calm and hygienic environment.
+          </p>
+        </div>
+      </div>
+
+      <!-- Location 3 -->
+      <div class="location-card">
+        <img src="img/location3.webp" alt="Gachibowli Branch" class="location-img" />
+        <div class="location-info">
+          <h3>Gachibowli Branch</h3>
+          <p>
+            This newly established branch specializes in refractive surgeries and retinal treatments, serving tech professionals and families in the area.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

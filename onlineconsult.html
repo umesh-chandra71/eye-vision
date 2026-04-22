@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Consultation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f2f7fb;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .home-button:hover {
+      background: #2980b9;
+    }
+
+    .online {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .text {
+      background-color: #e0f3ff;
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .text h2 {
+      margin-bottom: 10px;
+      color: #0a3d62;
+    }
+
+    .appoinment, .para, .doctors {
+      background-color: #ffffff;
+      margin-top: 20px;
+      padding: 20px;
+      text-align: justify;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .appoinment h1, .para h1, .doctors h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .form {
+      text-align: center;
+    }
+
+    .form form {
+      display: inline-block;
+      text-align: left;
+    }
+
+    input, textarea {
+      width: 300px;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .para p {
+      text-align: justify;
+      line-height: 1.6;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .doctor-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .doctor-card {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .doctor-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .doctor-card h3 {
+      margin: 10px 0 5px;
+      color: #2c3e50;
+    }
+
+    .doctor-card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .availability-dropdown {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .availability-btn {
+      background-color: #3498db;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.3s;
+    }
+
+    .availability-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .availability-btn::after {
+      content: " ▼";
+      float: right;
+    }
+
+    .availability-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 100%;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+      left: 0;
+    }
+
+    .availability-content p {
+      margin: 5px 0;
+    }
+
+    .availability-dropdown:hover .availability-content,
+    .availability-dropdown.active .availability-content {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .doctor-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .doctor-card {
+        width: 80%;
+      }
+
+      input, textarea {
+        width: 100%;
+      }
+    }
+
+    /* Custom Alert Styling */
+    .custom-alert {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .custom-alert-box {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 350px;
+    }
+
+    .custom-alert-box h3 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .custom-alert-box button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .custom-alert-box button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="eye.html" class="home-button">Home</a>
+
+  <div class="online">
+
+    <div class="text">
+      <h2>Get Expert Eye Care From The Comfort Of Your Home.</h2>
+      <p>STAY HOME STAY SAFE</p>
+    </div>
+
+    <!-- Doctors Section -->
+    <div class="doctors">
+      <h1>Our Eye Specialists</h1>
+      <div class="doctor-cards">
+        <div class="doctor-card">
+          <img src="img/img1.jpg" alt="Dr.Ellys Perry">
+          <h3>Dr.Ellys Perry</h3>
+          <p>Glaucoma Specialist</p>
+          <p>Eye pressure expert</p>
+          <p>Available: Mon - Fri | 10 AM - 4 PM</p>
+          <div class="availability-dropdown">
+            <button class="availability-btn">Check Availability Status</button>
+            <div class="availability-content">
+              <p><strong>Current Status:</strong> Available for consultations</p>
+              <p><strong>Next Available Slot:</strong> Today 2:30 PM</p>
+              <p><strong>Wait Time:</strong> Less than 15 minutes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <img src="img/img2.jpg" alt="Dr.Jane">
+          <h3>Dr.Jane</h3>
+          <p>Uveitis Specialist</p>
+          <p>Eye inflammation expert</p>
+          <p>Available: Tue - Sat | 12 PM - 6 PM</p>
+          <div class="availability-dropdown">
+            <button class="availability-btn">Check Availability Status</button>
+            <div class="availability-content">
+              <p><strong>Current Status:</strong> In consultation</p>
+              <p><strong>Next Available Slot:</strong> Today 3:15 PM</p>
+              <p><strong>Wait Time:</strong> 25 minutes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <img src="img/img3.jpg" alt="Dr.Smith">
+          <h3>Dr.Smith</h3>
+          <p>Pediatric Ophthalmologist</p>
+          <p>Children's Vision & Eye Health</p>
+          <p>Available: Mon - Thu | 9 AM - 1 PM</p>
+          <div class="availability-dropdown">
+            <button class="availability-btn">Check Availability Status</button>
+            <div class="availability-content">
+              <p><strong>Current Status:</strong> Not available today</p>
+              <p><strong>Next Available Slot:</strong> Tomorrow 9:30 AM</p>
+              <p><strong>Wait Time:</strong> Next business day</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment Section -->
+    <div class="appoinment">
+      <h1>Book Appointment</h1>
+      <div class="form">
+        <form id="appointment-form">
+          <label for="name">Patient Name*:</label>
+          <input type="text" placeholder="Full Name" required><br>
+          <label for="age">Age*:</label>
+          <input type="number" placeholder="Age" required><br>
+          <label for="email">Email*:</label>
+          <input type="email" placeholder="Email Address" required><br>
+          <label for="phone">Phone Number*:</label>
+          <input type="tel" placeholder="Phone Number" required><br>
+          <label for="date">Preferred Date*:</label>
+          <input type="date" required><br>
+          <label for="time">Preferred Time:</label>
+          <input type="time"><br>
+          <button type="submit">Book Appointment</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Why Online Consultation -->
+    <div class="para">
+      <h1>Why To Choose Online Consulting</h1>
+      <p>
+        Online eye consultation offers a safe, convenient, and efficient way to receive expert eye care without the need to visit a hospital in person. It allows you to consult certified ophthalmologists from the comfort of your home, saving time and reducing travel. This is especially helpful for elderly patients, people in remote areas, or anyone seeking quick advice for non-emergency eye issues.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div class="custom-alert" id="customAlert">
+    <div class="custom-alert-box">
+      <h3>Your appointment has been successfully booked!</h3>
+      <button onclick="closeCustomAlert()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    // Availability Dropdown Toggle
+    document.querySelectorAll('.availability-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        document.querySelectorAll('.availability-dropdown').forEach(dropdown => {
+          if (dropdown !== this.parentElement) {
+            dropdown.classList.remove('active');
+          }
+        });
+        this.parentElement.classList.toggle('active');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.availability-dropdown')) {
+        document.querySelectorAll('.availability-dropdown').forEach(dropdown => {
+          dropdown.classList.remove('active');
+        });
+      }
+    });
+
+    // Form Submission Handler
+    document.getElementById('appointment-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('customAlert').style.display = 'flex';
+      this.reset();
+    });
+
+    function closeCustomAlert() {
+      document.getElementById('customAlert').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

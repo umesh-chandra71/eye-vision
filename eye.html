@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionProve</title>
+  <link rel="stylesheet" href="eye.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <a href="#" class="logo">
+    <img src="img/logo1.jpg" alt="Hospital Logo">
+    <span class="logo-text">VisionProve <br> Eye Speciality Hospital</span>
+  </a>
+  <ul class="navbar">
+    <li><a href="#Home">Home</a></li>
+    <li><a href="#eyecare">Eye Care</a></li>
+    <li><a href="#Technology">Doctors</a></li>
+    <li><a href="#Service">Service</a></li>
+    <li><a href="#Reviews">Reviews</a></li>
+  </ul>
+  <div class="header-btn">
+    <a href="#" class="contact" onclick="toggleContact()">Contact Us</a>
+  </div>
+</header>
+
+<!-- Contact Info Popup -->
+<div id="contactPopup" style="display:none; position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+  background: white; padding: 25px 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-radius: 10px; z-index: 1000;">
+  <h3 style="margin-bottom: 10px;">Contact Us</h3>
+  <p><strong> Phone:</strong> +91 98765 43210</p>
+  <p><strong> Email:</strong> visionprovehospital@example.com</p>
+  <p><strong> Address:</strong> VisionProve Eye Hospital, Main Road, Hyderabad, Telangana</p>
+  <button onclick="toggleContact()" style="margin-top: 10px; padding: 8px 16px; background-color: #1a73e8;
+    color: white; border: none; border-radius: 4px; cursor: pointer;">Close</button>
+</div>
+  <section class="home" id="Home">
+    <div class="hospital-content">
+            <h1>Let's Find a Doctor</h1>
+            <p>Connecting you to top specialists near you.</p>
+            
+            <div class="quick-actions">
+                <a href="onlineconsult.html" class="action-card">
+                    <div class="card-content">
+                        <i class='bx bx-laptop icon'></i>
+                        <h3>Book Online Appointment</h3>
+                        <p>Video consultation with specialists</p>
+                    </div>
+                </a>
+                
+                <a href="appoinment.html" class="action-card">
+                    <div class="card-content">
+                        <i class='bx bx-building icon'></i>
+                        <h3>Book Offline Appointment</h3>
+                        <p>Visit our hospital in person</p>
+                    </div>
+                </a>
+                <a href="surgery.html" class="action-card">
+                   <div class="card-content">
+                        <i class='bx bx-building icon'></i>
+                        <h3>Book Surgery Appointment</h3>
+                        <p>Surgery appointment for expert care and clearer vision</p>
+                    </div> 
+                </a>
+                <a href="location.html" class="action-card">
+                   <div class="card-content">
+                        <i class='bx bx-building icon'></i>
+                        <h3>Locations</h3>
+                        <p>Find the nearest VisionProve Eye Hospital location near you</p>
+                    </div> 
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="eye care" id="eyecare">
+<div class="precautions-container">
+        <div class="page-header">
+            <h1>Eye Care Precautions</h1>
+            <p>Protect your vision with these essential eye care practices recommended by our ophthalmologists</p>
+        </div>
+        
+        <div class="precautions-section">
+            <h2>Essential Eye Care Tips</h2>
+            <div class="precautions-list">
+                <div class="precaution-card">
+                    <div class="icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Digital Eye Strain Prevention</h3>
+                    <p>Follow the 20-20-20 rule: Every 20 minutes, look at something 20 feet away for 20 seconds to reduce digital eye strain.</p>
+                    <p>Maintain proper screen distance (arm's length) and adjust brightness to match your surroundings.</p>
+                </div>
+                
+                <div class="precaution-card">
+                    <div class="icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>UV Protection</h3>
+                    <p>Wear UV-protective sunglasses when outdoors to prevent cataracts and macular degeneration.</p>
+                    <p>Choose wraparound styles for maximum protection from side glare.</p>
+                </div>
+                
+                <div class="precaution-card">
+                    <div class="icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Nutrition for Eyes</h3>
+                    <p>Consume foods rich in Vitamin A (carrots), Lutein (leafy greens), and Omega-3 (fish) for optimal eye health.</p>
+                    <p>Stay hydrated to maintain tear production and prevent dry eyes.</p>
+                </div>
+                
+              
+            </div>
+        </div>
+        
+        <div class="image-gallery">
+            <h2>Eye Care Essentials</h2>
+            <div class="scrollable-grid">
+                <div class="image-card">
+                    <img src="img/uv.jpg" alt="Protective Eyewear">
+                    <div class="image-caption">UV Protection Glasses</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" alt="Eye Exercises">
+                    <div class="image-caption">Eye Relaxation Techniques</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554" alt="Healthy Foods">
+                    <div class="image-caption">Vision-Boosting Foods</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118" alt="Computer Setup">
+                    <div class="image-caption">Ergonomic Workstation</div>
+                </div>
+                <div class="image-card">
+                    <img src="img/eye hydration.jpg" alt="Eye Drops">
+                    <div class="image-caption">Proper Eye Hydration</div>
+                </div>
+                <div class="image-card">
+                    <img src="img/eye checkup.jpg" alt="Eye Exam">
+                    <div class="image-caption">Regular Eye Checkups</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="precautions-section">
+            <h2>When to Seek Professional Help</h2>
+            <div class="precautions-list">
+                <div class="precaution-card">
+                    <div class="icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Warning Signs</h3>
+                    <p>Sudden vision loss, persistent pain, flashes of light, or floaters require immediate attention.</p>
+                    <p>Regular comprehensive eye exams are crucial even without symptoms.</p>
+                </div>
+                
+                <div class="precaution-card">
+                    <div class="icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Professional Care</h3>
+                    <p>Children should have their first eye exam at 6 months, then annually after age 3.</p>
+                    <p>Adults should have exams every 1-2 years, or annually after age 40.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+    <section class="technology" id="Technology">
+        <div class="heading1">
+            <span>Info of Doctor</span>
+            <h1>Get the information about the offline Doctor's</h1>
+        </div>
+        <div class="service-container1">
+            <div class="box">
+                <img src="img/doc1.jpg" alt="doctor1">
+                <h2>John kenith</h2>
+                <p>A leading name in ophthalmology in America, the Dr. John kenith Centre for Ophthalmic Sciences is part of AIIMS and offers advanced eye care, surgeries, and research. </p>
+            </div>
+            <div class="box">
+                <img src="img/doc2.jpg" alt="doctor2">
+                <h2>Anderson</h2>
+                <p>A renowned eye surgeon from Australia, Dr. Anderson is known for restoring sight to thousands of people in remote areas through low-cost cataract surgery. </p>
+            </div>
+            <div class="box">
+                <img src="img/doc3.jpg" alt="doctor3">
+                <h2>Williams</h2>
+                <p> Dr. Williams has played a vital role in providing high-quality, affordable eye care to millions in rural Australia.</p>
+            </div>
+        </div>
+        <div class="heading2">
+            <h1>Get the information about the online Doctor's</h1>
+        </div>
+        <div class="service-container2">
+            <div class="box">
+                <img src="img/img1.jpg" alt="doctor1">
+                <h2>Ellys perry</h2>
+                <p>A leading name in ophthalmology in America, the Dr. Ellys perry Centre for Ophthalmic Sciences is part of AIIMS and offers advanced eye care, surgeries, and research. </p>
+            </div>
+            <div class="box">
+                <img src="img/img2.jpg" alt="doctor2">
+                <h2>Jane</h2>
+                <p>A renowned eye surgeon from Australia, Dr. Jane is known for restoring sight to thousands of people in remote areas through low-cost cataract surgery. </p>
+            </div>
+            <div class="box">
+                <img src="img/img3.jpg" alt="doctor3">
+                <h2>Smith</h2>
+                <p> Dr. Smith has played a vital role in providing high-quality, affordable eye care to millions in rural Australia.</p>
+            </div>
+        </div>
+    </section>
+    <section class="service" id="Service">
+      <div class="tcgy">
+          <span>Technology</span>
+          <h1>Technologies Available</h1>
+      </div>
+      <div class="technology1">
+          <div class="box">
+              <img src="img/tech1.jpg" alt="Phoropter">
+              <h2>Phoropter</h2>
+              <p>🩺 Phoropter is the classic lens-switching device used to determine eyeglass prescriptions. </p>
+          </div>
+          <div class="box">
+              <img src="img/tech2.jpg" alt="Autorefractor">
+              <h2>Autorefractor</h2>
+              <p>👁 Autorefractor automatically measures how light changes as it enters the eye to estimate<br> prescriptions </p>
+          </div>
+          <div class="box">
+              <img src="img/tech3.jpg" alt="Tonometer">
+              <h2>Tonometer</h2>
+              <p>💨 Tonometer is used to measure intraocular pressure, often with a quick puff of air.</p>
+          </div>
+      </div>
+  </section>
+
+  
+  <section class="reviews" id="Reviews">
+        <div class="container">
+            <h1>VisionProve Eye Hospital</h1>
+            <p>Patient Reviews</p>
+        </div>
+        <div class="review-section">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-img1">
+                        <img src="img/contract.jpg" alt="reviewer-img1">
+                    </div>
+                    <div class="reviewer-info">
+                        <h3>laxmi</h3>
+                        <div class="review-date">March 15, 2025</div>
+                    </div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <div class="review-text">
+                    <p>I had cataract surgery at Vision prove and the results are amazing. The staff was professional and caring throughout the entire process. Doctors explained everything clearly and made me feel comfortable. My vision is now better than it's been in years!</p>
+                </div>
+                <div class="treatment-info">Treatment: Cataract Surgery</div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-img2">
+                        <img src="img/lasik.jpg" alt="reviewer-img2" ></div>
+                    <div class="reviewer-info">
+                        <h3>Priya</h3>
+                        <div class="review-date">February 28, 2024</div>
+                    </div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <div class="review-text">
+                    <p>Excellent LASIK experience! From the initial consultation to the procedure and follow-up, the team was outstanding. The procedure was quick and painless, and now I have 20/20 vision without glasses for the first time in 20 years. Highly recommend!</p>
+                </div>
+                <div class="treatment-info">Treatment: LASIK Vision Correction</div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-img3">
+                        <img src="img/glaucoma.jpg" alt="reviewer-img3" ></div>
+                    <div class="reviewer-info">
+                        <h3>Venu</h3>
+                        <div class="review-date">January 10, 2025</div>
+                    </div>
+                </div>
+                <div class="rating">★★★★☆</div>
+                <div class="review-text">
+                    <p>Very professional staff and clean facility. My glaucoma treatment has been effective and the doctors take time to explain everything. The only reason I'm not giving 5 stars is because the wait time can be a bit long sometimes.</p>
+                </div>
+                <div class="treatment-info">Treatment: Glaucoma Management</div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-img4">
+                        <img src="img/pediatric.jpg" alt="reviewer-img4"></div>
+                    <div class="reviewer-info">
+                        <h3>Anitha</h3>
+                        <div class="review-date">December 5, 2024</div>
+                    </div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <div class="review-text">
+                    <p>My child needed treatment for a lazy eye and the pediatric ophthalmology team was wonderful. They made my son feel comfortable and explained things in a way he could understand. We've seen great improvement in his vision after just a few months of treatment.</p>
+                </div>
+                <div class="treatment-info">Treatment: Pediatric Ophthalmology</div>
+            </div>
+        </div>
+        
+        <div class="add-review">
+            <h2>Share Your Experience</h2>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="treatment">Treatment Received</label>
+                    <select id="treatment" name="treatment" required>
+                        <option value="">Select Treatment</option>
+                        <option value="Cataract Surgery">Cataract Surgery</option>
+                        <option value="LASIK">LASIK Vision Correction</option>
+                        <option value="Glaucoma">Glaucoma Treatment</option>
+                        <option value="Retina">Retina Services</option>
+                        <option value="Pediatric">Pediatric Ophthalmology</option>
+                        <option value="Other">Other Treatment</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="rating-input">
+                        <span>Rating:</span>
+                        <div class="stars">
+                            <input type="radio" id="star5" name="rating" value="1">
+                            <label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="2">
+                            <label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="4">
+                            <label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="5">
+                            <label for="star1">★</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="review">Your Review</label>
+                    <textarea id="review" name="review" required></textarea>
+                </div>
+                
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+    </div>
+    </section>
+    
+    
+    <script>
+        function toggleContact() {
+    const popup = document.getElementById("contactPopup");
+    popup.style.display = popup.style.display === "none" ? "block" : "none";
+  }
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            alert('Thank you for your review! It will be published after moderation.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

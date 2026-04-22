@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Appointment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .home-button:hover {
+      background: #2980b9;
+    }
+
+    .appointment-section {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding: 20px;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+    }
+
+    .doctor-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .doctor-img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .doctor-img-container img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .doctor-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .doctor-info h3 {
+      margin: 10px 0 5px;
+      color: #2c3e50;
+      font-size: 1.1em;
+    }
+
+    .specialization {
+      color: #7f8c8d;
+      font-style: italic;
+      margin-bottom: 12px;
+      font-size: 0.9em;
+    }
+
+    .timing {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 5px;
+      margin-top: 12px;
+      font-size: 0.85em;
+    }
+
+    .timing p {
+      margin: 5px 0;
+    }
+
+    .timing strong {
+      color: #2c3e50;
+    }
+
+    .appointment-form {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 10px;
+      margin: 50px auto 0;
+      max-width: 700px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 0.95em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .checkbox-group input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-weight: normal;
+    }
+
+    .submit-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: #2980b9;
+    }
+
+    /* Custom Popup */
+    .custom-alert {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .custom-alert-box {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 350px;
+    }
+
+    .custom-alert-box h3 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .custom-alert-box button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .custom-alert-box button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+<section class="appointment-section">
+  <a href="eye.html" class="home-button">Home</a>
+
+  <h2>Book an Appointment</h2>
+  <p style="text-align: center;">Select from our expert ophthalmologists and book your consultation</p>
+
+  <!-- Doctor Cards -->
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <div class="doctor-img-container">
+        <img src="img/doc1.jpg" alt="Dr. Nishant Kumar">
+      </div>
+      <div class="doctor-info">
+        <h3>Dr. Nishant Kumar</h3>
+        <p class="specialization">Vitreo Retina Surgeon</p>
+        <div class="timing">
+          <p><strong>Mon-Fri</strong> 9:00 AM - 5:00 PM</p>
+          <p><strong>Sat</strong> 9:00 AM - 1:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-card">
+      <div class="doctor-img-container">
+        <img src="img/doc2.jpg" alt="Dr. John Kenneth">
+      </div>
+      <div class="doctor-info">
+        <h3>Dr. John Kenneth</h3>
+        <p class="specialization">Offers advanced eye care, surgeries</p>
+        <div class="timing">
+          <p><strong>Mon-Fri</strong> 9:00 AM - 5:00 PM</p>
+          <p><strong>Sat</strong> 9:00 AM - 1:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-card">
+      <div class="doctor-img-container">
+        <img src="img/doc3.jpg" alt="Dr. Anderson">
+      </div>
+      <div class="doctor-info">
+        <h3>Dr. Anderson</h3>
+        <p class="specialization">A renowned eye surgeon</p>
+        <div class="timing">
+          <p><strong>Mon-Fri</strong> 9:00 AM - 5:00 PM</p>
+          <p><strong>Sat</strong> 9:00 AM - 1:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Form -->
+  <div class="appointment-form">
+    <h2 style="text-align: center; margin-top: 0;">Appointment Booking Form</h2>
+    <form id="appointmentForm" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="patientName">Full Name*</label>
+        <input type="text" id="patientName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="patientPhone">Phone Number*</label>
+        <input type="tel" id="patientPhone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="patientAge">Age*</label>
+        <input type="number" id="patientAge" required>
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentDate">Preferred Date*</label>
+        <input type="date" id="appointmentDate" required>
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentTime">Preferred Time</label>
+        <input type="time" id="appointmentTime" required>
+      </div>
+
+      <button type="submit" class="submit-btn">Confirm Appointment</button>
+    </form>
+  </div>
+</section>
+
+<!-- Custom Alert Popup -->
+<div class="custom-alert" id="customAlert">
+  <div class="custom-alert-box">
+    <h3>Your appointment has been successfully booked!</h3>
+    <button onclick="closeAlert()">OK</button>
+  </div>
+</div>
+
+<script>
+  function handleSubmit(event) {
+    event.preventDefault();
+    document.getElementById('customAlert').style.display = 'flex';
+    event.target.reset();
+  }
+
+  function closeAlert() {
+    document.getElementById('customAlert').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
